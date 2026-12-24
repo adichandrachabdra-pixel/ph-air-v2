@@ -20,30 +20,4 @@ Simulasi alat ukur pH air berbasis ESP32 di Wokwi. Nilai pH dibaca dari potensio
 | LED hijau (pH 6.5 - 8.5, netral) | D26 -> resistor 220 ohm -> LED |
 | LED biru (pH > 8.5, basa) | D27 -> resistor 220 ohm -> LED |
 
-Potensiometer dipetakan linear: putar kiri = pH 0 (asam), tengah = pH 7 (netral), kanan = pH 14 (basa).
-
-## Persiapan Adafruit IO
-
-1. Daftar/masuk di https://io.adafruit.com
-2. Buka menu **Feeds** -> **New feed**, beri nama/key `ph-air`.
-3. Catat **username** Adafruit IO kamu (pojok kanan atas dashboard).
-4. Buka **My Key** (ikon kunci / menu *Adafruit IO Key*) dan salin **Active Key**.
-
-## Cara menjalankan di Wokwi
-
-1. Buka https://wokwi.com dan buat proyek baru **ESP32** (atau import folder ini jika memakai ekstensi Wokwi di VS Code).
-2. Salin isi file ke proyek Wokwi:
-   - `sketch.ino` -> tab `sketch.ino`
-   - `diagram.json` -> tab `diagram.json`
-   - `libraries.txt` -> tab `Library Manager` (atau tab `libraries.txt`)
-3. Di `sketch.ino`, ganti dua placeholder:
-   ```cpp
-   #define AIO_USERNAME "GANTI_USERNAME_ANDA"
-   #define AIO_KEY      "GANTI_AIO_KEY_ANDA"
-   ```
-4. Klik **Start Simulation** (segitiga hijau).
-5. Geser potensiometer ke kiri/tengah/kanan dan lihat:
-   - OLED menampilkan nilai pH + status ASAM/NETRAL/BASA
-   - LED indikator menyala sesuai rentang pH
-   - Serial Monitor (115200 baud) menampilkan `Kirim pH x.xx ke Adafruit IO: sukses`
-   - Feed `ph-air` di Adafruit IO menerima data baru tiap 10 detik
+Potensiometer dipetakan linear: putar kiri = pH 0 (asam), tengah = pH 7 (netral), kanan = pH 14 (basah)
